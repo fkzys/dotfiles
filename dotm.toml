@@ -52,7 +52,7 @@ install = "sudo gitpkg install {{.Name}}"
 remove  = "sudo gitpkg remove {{.Name}}"
 
 [managers.pnpm]
-check   = "pkg={{.Name}}; pkg=${pkg%@*}; pnpm ls -g --parseable 2>/dev/null | grep -q \"/${pkg}$\""
+check   = "pkg={{.Name}}; pnpm ls -g 2>/dev/null | grep -q ${pkg}"
 install = "pnpm add -g {{.Name}}"
 remove  = "pnpm remove -g {{.Name}}"
 
@@ -290,7 +290,8 @@ packages = [
 
 [pnpm]
 packages = [
-    "@colbymchenry/codegraph@1.6.0",
+    "@colbymchenry/codegraph@1.6.3",
+    "@gcoredev/fastedge-sdk-js@2.7.0",
 ]
 
 # ─── System services ───
