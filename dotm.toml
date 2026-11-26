@@ -140,6 +140,7 @@ packages = [
 
     # === CLI & TOOLS ===
     "neovim",
+    "tree-sitter-cli",
     "zsh",
     "fzf",
     "ripgrep",
