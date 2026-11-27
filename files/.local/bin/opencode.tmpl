@@ -5,7 +5,7 @@ _src /usr/lib/bwrap-common/bwrap-common.sh /usr/lib/bwrap-common/
 
 {{ $s := output "sops" "-d" (joinPath .sourceDir "secrets.enc.yaml") | fromYaml -}}
 PROJECTS_DIR="{{ index $s "opencode" "projects_dir" | replace "$HOME" .homeDir -}}"
-
+PROJECTS_CACHE="${HOME/.cache/projects}"
 A=()
 bwrap_gui_setup A yes no
 bwrap_bind_dir A \
@@ -14,10 +14,14 @@ bwrap_bind_dir A \
     "${HOME}/.local/state/opencode" \
     "${HOME}/.cache/opencode" \
     "${HOME}/.config/opencode" \
-    "$PROJECTS_DIR"
+    "$PROJECTS_DIR" \
+    "$PROJECTS_CACHE"
 
 A+=(--ro-bind "${HOME}/.config/opencode/opencode.json" \
               "${HOME}/.config/opencode/opencode.json"
+
+    --ro-bind "${HOME}/.config/opencode/AGENTS.md" \
+              "${HOME}/AGENTS.md"
 
     --ro-bind "${HOME}/.local/share/opencode/auth.json" \
               "${HOME}/.local/share/opencode/auth.json")
@@ -32,6 +36,7 @@ bwrap_gui_finish A wayland yes default filtered no none
 
 A+=(--setenv OPENCODE_EXPERIMENTAL_OUTPUT_TOKEN_MAX "500000" \
     --setenv CODEGRAPH_ALLOW_UNSAFE_NODE "1" \
-    --setenv PATH "${HOME}/.local/share/pnpm/bin:/usr/bin:/bin")
+    --setenv DISABLE_TELEMETRY "1" \
+    --setenv PATH "${HOME}/.local/share/pnpm/bin:${HOME}/.cache/opencode/venv/bin:/usr/bin:/bin")
 
 bwrap_exec "${A[@]}" -- /usr/bin/opencode "$@"
