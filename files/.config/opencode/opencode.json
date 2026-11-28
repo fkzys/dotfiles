@@ -40,6 +40,29 @@
           }
         }
       }
+    },
+    "openrouter-custom": {
+      "npm": "@ai-sdk/openai-compatible",
+      "name": "OpenRouter Custom",
+      "options": {
+        "baseURL": "https://openrouter.ai/api/v1"
+      },
+      "models": {
+        "deepseek-v4.1-flash-1017": {
+          "name": "DeepSeek V4.1-1017 Flash",
+          "limit": {
+              "context": 280000,
+              "output":  16384
+          }
+        },
+        "deepseek-v4.1-flash": {
+          "name": "DeepSeek V4.1 Flash",
+          "limit": {
+              "context": 280000,
+              "output":  16384
+          }
+        }
+      }
     }
   }
 }

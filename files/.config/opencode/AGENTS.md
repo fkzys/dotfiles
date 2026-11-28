@@ -9,5 +9,7 @@ Example: you're working inside infra repo, currently on sing-box submodule (whic
 
 ALWAYS check if the program you're want to install available in your env or it's not. You MUST USE `which [PROGRAM]`.
 Don't try to install ANY pkgs system-wide, you don't have privs for this. SUDO WILL NOT WORK.
+Don't try to decrypt ANY secrets, THERE'S NO KEYS in your env.
+Don't try to unstage ANY changes IF NOT asked AND if there's ANY probability of one being made by user before.
 
 DON'T READ `~/.config/opencode/AGENTS.md` rationalizating it like `maybe file have updated` or `maybe system prompt is old`, IT'S ALREADY IN YOUR SYSTEM PROMT AND IT'S NOT OLD.
