@@ -142,6 +142,7 @@ packages = [
     "neovim",
     "tree-sitter-cli",
     "zsh",
+    "fish",
     "fzf",
     "ripgrep",
     "fd",
