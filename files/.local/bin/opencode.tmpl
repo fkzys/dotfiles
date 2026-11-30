@@ -5,7 +5,6 @@ _src /usr/lib/bwrap-common/bwrap-common.sh /usr/lib/bwrap-common/
 
 {{ $s := output "sops" "-d" (joinPath .sourceDir "secrets.enc.yaml") | fromYaml -}}
 PROJECTS_DIR="{{ index $s "opencode" "projects_dir" | replace "$HOME" .homeDir -}}"
-PROJECTS_CACHE="${HOME}/.cache/projects"
 A=()
 bwrap_gui_setup A yes no
 bwrap_bind_dir A \
@@ -14,8 +13,8 @@ bwrap_bind_dir A \
     "${HOME}/.local/state/opencode" \
     "${HOME}/.cache/opencode" \
     "${HOME}/.config/opencode" \
-    "$PROJECTS_DIR" \
-    "$PROJECTS_CACHE"
+    "${HOME}/.cache/projects" \
+    "$PROJECTS_DIR"
 
 A+=(--ro-bind "${HOME}/.config/opencode/opencode.json" \
               "${HOME}/.config/opencode/opencode.json"
