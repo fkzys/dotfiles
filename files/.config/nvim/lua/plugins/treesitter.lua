@@ -2,15 +2,12 @@ return {
   {
     "nvim-treesitter/nvim-treesitter",
     build = ":TSUpdate",
-    opts = {
-      ensure_installed = {
+    config = function()
+      require("nvim-treesitter").install({
         "bash", "lua", "json", "vim", "go", "rust", "python",
-        "html", "css", "javascript", "toml", "htmldjango"
-      },
-      highlight = {
-        enable = true,
-      },
-    },
+        "html", "css", "javascript", "toml", "htmldjango",
+      })
+    end,
   },
 }
 

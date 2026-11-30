@@ -23,4 +23,29 @@ vim.api.nvim_create_autocmd('BufWritePre', {
     end,
 })
 
+vim.api.nvim_create_autocmd("FileType", {
+    callback = function()
+        pcall(vim.treesitter.start)
+    end,
+})
+
+vim.g.rainbow_delimiters = {
+  strategy = {
+    [""] = "rainbow-delimiters.strategy.global",
+  },
+  query = {
+    [""] = "rainbow-delimiters",
+  },
+  highlight = {
+    "RainbowDelimiterWhite",
+    "RainbowDelimiterCyan",
+    "RainbowDelimiterBlue",
+    "RainbowDelimiterGreen",
+    "RainbowDelimiterYellow",
+    "RainbowDelimiterOrange",
+    "RainbowDelimiterViolet",
+    "RainbowDelimiterRed",
+  },
+}
+
 require("config.lazy")

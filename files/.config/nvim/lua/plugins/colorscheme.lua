@@ -9,6 +9,7 @@ return {
           base2 = "#000000",
         },
         custom_hlgroups = {
+          RainbowDelimiterWhite = { fg = "#ffffff" },
           Normal = { bg = "NONE" },
           NormalNC = { bg = "NONE" },
           SignColumn = { bg = "NONE" },

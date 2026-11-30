@@ -64,7 +64,6 @@ build_bwrap_args() {
     A+=(--ro-bind-try "${HOME}/.gitconfig"                  "${HOME}/.gitconfig"
         --ro-bind-try "${HOME}/.config/git"                 "${HOME}/.config/git"
         --bind-try    "${HOME}/.config/nvim/lazy-lock.json" "${HOME}/.config/nvim/lazy-lock.json"
-        --bind-try    "${HOME}/.local/share/chezmoi"        "${HOME}/.local/share/chezmoi"
         "${FILE_BINDS[@]}")
 
     A+=(--dev-bind /dev/pts /dev/pts)
