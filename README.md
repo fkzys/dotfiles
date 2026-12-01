@@ -9,7 +9,6 @@ Arch Linux dotfiles, managed with [dotm](https://github.com/fkzys/dotm): a Hyprl
 - **[hardening](docs/hardening.md)** — memory-allocator hardening and application sandboxing.
 - **[lf](docs/lf.md)** — lf previews and watch tracking.
 - **[notes](docs/notes.md)** — per-host config, services, scripts, secrets.
-- **[tests](tests/README.md)** — the git-rtz and secret-history test suites.
 
 ## Setup on a new machine
 
