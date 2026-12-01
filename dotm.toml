@@ -1,7 +1,5 @@
 dest = "~"
 
-# ─── Prompts ───
-
 [prompts]
 nvidia       = { type = "bool", question = "NVIDIA GPU" }
 amd_cpu      = { type = "bool", question = "AMD CPU (for temp sensors)" }
@@ -16,20 +14,16 @@ portproton   = { type = "bool", question = "PortProton" }
 virt_manager = { type = "bool", question = "QEMU / virt-manager" }
 vid_edit     = { type = "bool", question = "KdenLive" }
 
-# ─── Symlinks ───
 
 [symlinks]
 ".local/bin/imv-dir"  = "{{ .homeDir }}/.local/bin/imv"
 ".local/bin/sing-box" = "/opt/sing-box/sing-box"
 
-# ─── Scripts ───
 
 [[scripts]]
 path     = "scripts/bootstrap.sh.tmpl"
 template = true
 trigger  = "on_change"
-
-# ─── Managers ───
 
 [managers.pacman]
 check   = "pacman -Q {{.Name}}"
@@ -66,7 +60,6 @@ check   = "systemctl --user is-enabled {{.Name}}"
 enable  = "systemctl --user enable {{.Name}}"
 disable = "systemctl --user disable {{.Name}}"
 
-# ─── Native packages (pacman) ───
 
 [pacman]
 packages = [
@@ -234,8 +227,6 @@ packages = [
     "kvantum",
 ]
 
-# ─── AUR packages ───
-
 [aur]
 packages = [
     "kopia-bin",
@@ -251,8 +242,6 @@ packages = [
     "ventoy-bin",
     "yay",
 ]
-
-# ─── Flatpak packages ───
 
 [flatpak]
 packages = [
@@ -273,8 +262,6 @@ packages = [
     "io.github.ungoogled_software.ungoogled_chromium",
 ]
 
-# ─── gitpkg packages ───
-
 [gitpkg]
 packages = [
     "verify-lib",
@@ -288,15 +275,11 @@ packages = [
     "{{ if .ocr }}transformers_ocr{{ end }}",
 ]
 
-# ─── pnpm global packages ───
-
 [pnpm]
 packages = [
     "@colbymchenry/codegraph@1.6.3",
     "@gcoredev/fastedge-sdk-js@2.7.0",
 ]
-
-# ─── System services ───
 
 [systemd]
 services = [
@@ -304,8 +287,6 @@ services = [
     "systemd-oomd",
     "systemd-timesyncd",
 ]
-
-# ─── User services ───
 
 [systemd-user]
 services = [
