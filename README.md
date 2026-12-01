@@ -27,14 +27,12 @@ keys-vault open
 
 3. Add public key to `.sops.yaml` and re-encrypt secrets:
 ```bash
-# Edit .sops.yaml, add new recipient
 sops updatekeys secrets.enc.yaml
 ```
 
 4. Add host data to secrets:
 ```bash
 sops secrets.enc.yaml
-# Add entries under the relevant application keys
 ```
 
 ## Install
