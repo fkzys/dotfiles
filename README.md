@@ -2,7 +2,8 @@
 
 ![screenshot](assets/screenshot.png)
 
-Arch Linux dotfiles, managed with [dotm](https://github.com/fkzys/dotm): a Hyprland (uwsm) desktop — waybar, kitty/zsh, neovim/lazygit, lf/thunar, mpd/ncmpcpp/mpv, Firefox and ungoogled-chromium, OpenCloud, sing-box, and a keys-vault-encrypted `~/keys` — with bubblewrap-sandboxed GUI and CLI apps.
+Arch Linux dotfiles, managed with [dotm](https://github.com/fkzys/dotm) with:\
+Hyprland and uwsm as session manager; waybar, kitty/zsh, neovim/lazygit, lf/thunar, mpd/ncmpcpp/mpv, Firefox and ungoogled-chromium, OpenCloud, sing-box and a keys-vault-encrypted `~/keys` — with bubblewrap-sandboxed GUI and CLI apps.
 
 ## Docs
 
