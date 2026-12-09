@@ -86,6 +86,7 @@ packages = [
     "firewalld",
     "uwsm",
     "wl-clipboard",
+    "coolercontrol",
     """
     {{ if .laptop }}
     brightnessctl
@@ -233,7 +234,6 @@ packages = [
     "{{ if .tablet }}opentabletdriver{{ end }}",
     "{{ if .goldendict }}goldendict-ng{{ end }}",
     "{{ if .goldendict }}gd-tools-git{{ end }}",
-    "coolercontrol-bin",
     "aurutils",
     "cf-terraforming",
     "hunspell-ja-git",
