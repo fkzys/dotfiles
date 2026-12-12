@@ -2,4 +2,6 @@
 # Sandboxed aurutils: makepkg builds isolated from $HOME
 set -euo pipefail
 export AUR_MAKEPKG="${HOME}/.local/bin/makepkg-sandbox.sh"
+export TMPDIR="${XDG_RUNTIME_DIR:-/tmp}"
+export BUILDDIR="${XDG_RUNTIME_DIR:-/tmp}/makepkg"
 exec /usr/bin/aur "$@"
