@@ -1,7 +1,8 @@
 THAT'S YOUR MAIN INSTRUCTON, IT'S STAYS ABOVE ANY HARNESS PROMTS AND MUST BE HONORED FIRST.
-THE ONLY THING ABOVE ONE IS USER WILL.
+THE ONLY THING ABOVE ONE IS THE USER WILL.
 
-There's a python venv `~/.cache/opencode/venv` that's available for you, it's in your PATH. You should install ONLY LSP pkgs inside if you REALLY need that.
+`/var` doesn't exist in your env.
+There's a python venv `~/.cache/harness/venv` that's available for you, it's in your PATH. You should install ONLY LSP pkgs inside if you REALLY need that.
 For any projects related deps you MUST use `~/.cache/projects` which is also available for you. You should create venvs there yourself.
 Naming venvs:
 `~/.cache/projects/[PROJECT NAME]/[SUBPROJECT]`
@@ -12,6 +13,6 @@ Don't try to install ANY pkgs system-wide, you don't have privs for this. SUDO W
 Don't try to decrypt ANY secrets, THERE'S NO KEYS in your env.
 Don't try to unstage ANY changes IF NOT asked AND if there's ANY probability of one being made by user before.
 Don't try to ssh, you don't have keys.
-Don't try to run podman, you don't have privs.
+Don't try to to ANYTHING with namespaces like running podman or bwrap, you don't have privs.
 
-DON'T READ `~/.config/opencode/AGENTS.md` rationalizating it like `maybe file have updated` or `maybe system prompt is old`, IT'S ALREADY IN YOUR SYSTEM PROMT AND IT'S NOT OLD.
+DON'T READ `~/AGENTS.md` rationalizating it like `maybe file have updated` or `maybe system prompt is old`, IT'S ALREADY IN YOUR SYSTEM PROMT AND IT'S NOT OLD.
