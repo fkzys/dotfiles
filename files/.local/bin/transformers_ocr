@@ -7,7 +7,7 @@ VENV="${HOME}/.local/share/manga_ocr/pyenv"
 REAL="/usr/bin/transformers_ocr"
 RUNTIME_SUBDIR="${XDG_RUNTIME_DIR:-/run/user/$(id -u)}/transformers_ocr"
 
-# ── Foreground daemon → sandboxed ────────────────────────────
+# Foreground daemon
 if [[ "${1:-}" == "start" && "${2:-}" == "--foreground" ]]; then
     A=()
     bwrap_base A
@@ -47,5 +47,5 @@ if [[ "${1:-}" == "start" && "${2:-}" == "--foreground" ]]; then
     bwrap_exec "${A[@]}" -- "$VENV/bin/python3" "$REAL" start --foreground
 fi
 
-# ── Everything else: IPC clients on host ─────────────────────
+# IPC clients on host
 exec "$VENV/bin/python3" "$REAL" "$@"
