@@ -4,7 +4,7 @@ _src() { local p; p=$(verify-lib "$1" "$2") && . "$p" || exit 1; }
 _src /usr/lib/bwrap-common/bwrap-common.sh /usr/lib/bwrap-common/
 
 {{ $s := output "sops" "-d" (joinPath .sourceDir "secrets.enc.yaml") | fromYaml -}}
-PROJECTS_DIR="{{ index $s "opencode" "projects_dir" | replace "$HOME" .homeDir -}}"
+PROJECTS_DIR="{{ index $s "harness" "projects_dir" | replace "$HOME" .homeDir -}}"
 A=()
 bwrap_gui_setup A yes no
 bwrap_bind_dir A \
@@ -12,6 +12,7 @@ bwrap_bind_dir A \
     "${HOME}/.local/share/opencode" \
     "${HOME}/.local/state/opencode" \
     "${HOME}/.cache/opencode" \
+    "${HOME}/.cache/harness" \
     "${HOME}/.config/opencode" \
     "${HOME}/.cache/projects" \
     "$PROJECTS_DIR"
@@ -19,15 +20,18 @@ bwrap_bind_dir A \
 A+=(--ro-bind "${HOME}/.config/opencode/opencode.json" \
               "${HOME}/.config/opencode/opencode.json"
 
-    --ro-bind "${HOME}/.config/opencode/AGENTS.md" \
+    --ro-bind "${PROJECTS_DIR}/dotfiles/common/AGENTS.md" \
               "${HOME}/AGENTS.md"
 
     --ro-bind "${HOME}/.local/share/opencode/auth.json" \
-              "${HOME}/.local/share/opencode/auth.json")
+              "${HOME}/.local/share/opencode/auth.json" \
+
+    --ro-bind "${HOME}/.omo/agent/auth.json" \
+              "${HOME}/.omo/agent/auth.json")
 
 bwrap_ro_bind_dir A  "${HOME}/.local/share/pnpm"
 
-{{ range $s.opencode.tmpfs -}}
+{{ range $s.harness.tmpfs -}}
 A+=(--tmpfs "${HOME}/{{ . }}")
 {{ end -}}
 
@@ -36,6 +40,6 @@ bwrap_gui_finish A wayland yes default filtered no none
 A+=(--setenv OPENCODE_EXPERIMENTAL_OUTPUT_TOKEN_MAX "500000" \
     --setenv CODEGRAPH_ALLOW_UNSAFE_NODE "1" \
     --setenv DISABLE_TELEMETRY "1" \
-    --setenv PATH "${HOME}/.local/share/pnpm/bin:${HOME}/.cache/opencode/venv/bin:/usr/bin:/bin")
+    --setenv PATH "${HOME}/.local/share/pnpm/bin:${HOME}/.cache/harness/venv/bin:/usr/bin:/bin")
 
 bwrap_exec "${A[@]}" -- /usr/bin/opencode "$@"
