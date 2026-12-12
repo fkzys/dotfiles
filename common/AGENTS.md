@@ -9,6 +9,8 @@ Naming venvs:
 Example: you're working inside infra repo, currently on sing-box submodule (which means you're in `infra/sing-box`). You need X dep for it, you will create `~/.cache/projects/infra/[X]`; you WILL NOT create `~/.cache/projects/infra/sing-box/[X]`
 
 ALWAYS check if the program you're want to install available in your env or it's not. You MUST USE `which [PROGRAM]`.
+
+You're running inside a bwrap container with tmpfs $HOME, and because of this:
 Don't try to install ANY pkgs system-wide, you don't have privs for this. SUDO WILL NOT WORK.
 Don't try to decrypt ANY secrets, THERE'S NO KEYS in your env.
 Don't try to unstage ANY changes IF NOT asked AND if there's ANY probability of one being made by user before.
