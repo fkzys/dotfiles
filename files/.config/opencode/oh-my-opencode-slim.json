@@ -5,20 +5,36 @@
   "preset": "opencode-hybrid",
   "presets": {
     "teamorouter-hybrid": {
-      "orchestrator": { "model": "teamorouter-custom/deepseek-flash", "variant": "medium", "skills": ["*"] },
-      "council": { "model": "teamorouter-custom/deepseek-flash", "variant": "high" },
-      "oracle": { "model": "teamorouter-custom/deepseek-flash", "variant": "high", "skills": ["simplify"] },
+      "orchestrator": { "model": "teamorouter-custom/deepseek-flash-1214", "variant": "medium", "skills": ["*"] },
+      "council": { "model": "teamorouter-custom/deepseek-flash-1214", "variant": "high" },
+      "oracle": { "model": "teamorouter-custom/deepseek-flash-1214", "variant": "high", "skills": ["simplify"] },
       "explorer": { "model": "gigachat/GigaChat-4-708B-A41B", "variant": "low", "skills": [] },
       "designer": { "model": "gigachat/GigaChat-4-708B-A41B", "variant": "medium", "skills": [] },
       "fixer": { "model": "gigachat/GigaChat-4-708B-A41B","variant": "low", "skills": [] }
     },
     "teamorouter": {
-      "orchestrator": { "model": "teamorouter-custom/deepseek-flash", "variant": "medium", "skills": ["*"] },
-      "council": { "model": "teamorouter-custom/deepseek-flash", "variant": "high" },
-      "oracle": { "model": "teamorouter-custom/deepseek-flash", "variant": "high", "skills": ["simplify"] },
-      "explorer": { "model": "teamorouter-custom/deepseek-flash", "variant": "low", "skills": [] },
-      "designer": { "model": "teamorouter-custom/deepseek-flash", "variant": "medium", "skills": [] },
-      "fixer": { "model": "teamorouter-custom/deepseek-flash","variant": "low", "skills": [] }
+      "orchestrator": { "model": "teamorouter-custom/deepseek-flash-1214", "variant": "medium", "skills": ["*"] },
+      "council": { "model": "teamorouter-custom/deepseek-flash-1214", "variant": "high" },
+      "oracle": { "model": "teamorouter-custom/deepseek-flash-1214", "variant": "high", "skills": ["simplify"] },
+      "explorer": { "model": "teamorouter-custom/deepseek-flash-1214", "variant": "low", "skills": [] },
+      "designer": { "model": "teamorouter-custom/deepseek-flash-1214", "variant": "medium", "skills": [] },
+      "fixer": { "model": "teamorouter-custom/deepseek-flash-1214","variant": "low", "skills": [] }
+    },
+    "openrouter-hybrid": {
+      "orchestrator": { "model": "openrouter-custom/deepseek-flash-1214", "variant": "medium", "skills": ["*"] },
+      "council": { "model": "openrouter-custom/deepseek-flash-1214", "variant": "high" },
+      "oracle": { "model": "openrouter-custom/deepseek-flash-1214", "variant": "high", "skills": ["simplify"] },
+      "explorer": { "model": "gigachat/GigaChat-4-708B-A41B", "variant": "low", "skills": [] },
+      "designer": { "model": "gigachat/GigaChat-4-708B-A41B", "variant": "medium", "skills": [] },
+      "fixer": { "model": "gigachat/GigaChat-4-708B-A41B","variant": "low", "skills": [] }
+    },
+    "openrouter": {
+      "orchestrator": { "model": "openrouter-custom/deepseek-flash-1214", "variant": "medium", "skills": ["*"] },
+      "council": { "model": "openrouter-custom/deepseek-flash-1214", "variant": "high" },
+      "oracle": { "model": "openrouter-custom/deepseek-flash-1214", "variant": "high", "skills": ["simplify"] },
+      "explorer": { "model": "openrouter-custom/deepseek-flash-1214", "variant": "low", "skills": [] },
+      "designer": { "model": "openrouter-custom/deepseek-flash-1214", "variant": "medium", "skills": [] },
+      "fixer": { "model": "openrouter-custom/deepseek-flash-1214","variant": "low", "skills": [] }
     },
     "opencode-hybrid": {
       "orchestrator": { "model": "opencode/deepseek-v4.1-flash-free", "variant": "high", "skills": ["*"] },
