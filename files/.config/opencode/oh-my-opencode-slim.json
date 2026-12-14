@@ -1,0 +1,49 @@
+{
+  "$schema": "https://unpkg.com/oh-my-opencode-slim@latest/oh-my-opencode-slim.schema.json",
+  "disabled_agents": ["observer"],
+  "fallback": { "enabled": true, "maxRetries": 3, "retryDelayMs": 500 },
+  "preset": "opencode-hybrid",
+  "presets": {
+    "teamorouter-hybrid": {
+      "orchestrator": { "model": "teamorouter-custom/deepseek-flash", "variant": "medium", "skills": ["*"] },
+      "council": { "model": "teamorouter-custom/deepseek-flash", "variant": "high" },
+      "oracle": { "model": "teamorouter-custom/deepseek-flash", "variant": "high", "skills": ["simplify"] },
+      "explorer": { "model": "gigachat/GigaChat-4-708B-A41B", "variant": "low", "skills": [] },
+      "designer": { "model": "gigachat/GigaChat-4-708B-A41B", "variant": "medium", "skills": [] },
+      "fixer": { "model": "gigachat/GigaChat-4-708B-A41B","variant": "low", "skills": [] }
+    },
+    "teamorouter": {
+      "orchestrator": { "model": "teamorouter-custom/deepseek-flash", "variant": "medium", "skills": ["*"] },
+      "council": { "model": "teamorouter-custom/deepseek-flash", "variant": "high" },
+      "oracle": { "model": "teamorouter-custom/deepseek-flash", "variant": "high", "skills": ["simplify"] },
+      "explorer": { "model": "teamorouter-custom/deepseek-flash", "variant": "low", "skills": [] },
+      "designer": { "model": "teamorouter-custom/deepseek-flash", "variant": "medium", "skills": [] },
+      "fixer": { "model": "teamorouter-custom/deepseek-flash","variant": "low", "skills": [] }
+    },
+    "opencode-hybrid": {
+      "orchestrator": { "model": "opencode/deepseek-v4.1-flash-free", "variant": "high", "skills": ["*"] },
+      "council": { "model": "opencode/deepseek-v4.1-flash-free", "variant": "max" },
+      "oracle": { "model": "opencode/deepseek-v4.1-flash-free", "variant": "max", "skills": ["simplify"] },
+      "explorer": { "model": "gigachat/GigaChat-4-708B-A41B", "variant": "low", "skills": [] },
+      "designer": { "model": "gigachat/GigaChat-4-708B-A41B", "variant": "medium", "skills": [] },
+      "fixer": { "model": "gigachat/GigaChat-4-708B-A41B","variant": "low", "skills": [] }
+    },
+    "opencode": {
+      "orchestrator": { "model": "opencode/deepseek-v4.1-flash-free", "variant": "high", "skills": ["*"] },
+      "council": { "model": "opencode/deepseek-v4.1-flash-free", "variant": "max" },
+      "oracle": { "model": "opencode/deepseek-v4.1-flash-free", "variant": "max", "skills": ["simplify"] },
+      "explorer": { "model": "opencode/deepseek-v4.1-flash-free", "variant": "low", "skills": [] },
+      "designer": { "model": "opencode/deepseek-v4.1-flash-free", "variant": "high", "skills": [] },
+      "fixer": { "model": "opencode/deepseek-v4.1-flash-free","variant": "low", "skills": [] }
+    }
+  },
+  "council": {
+    "default_preset": "custom",
+    "presets": {
+      "custom": {
+        "alpha": { "model": "github-copilot/claude-sonnet-5.5" },
+        "beta": { "model": [ "gigachat/GigaChat-4-708B-A41B", "github-copilot/gpt-6.1-terra"] }
+      }
+    }
+  }
+}
