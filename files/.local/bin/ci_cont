@@ -3,7 +3,39 @@ set -euo pipefail
 _src() { local p; p=$(verify-lib "$1" "$2") && . "$p" || exit 1; }
 _src /usr/lib/bwrap-common/bwrap-common.sh /usr/lib/bwrap-common/
 
-PROG=${1:?usage: wrapper FILE [ARGS...]}
+AS_ROOT=0
+OVL_RW_DIRS=()
+OVL_STORE=${OVL_STORE:-tmpfs}
+
+# OVL_RW_DIR: colon-separated writable dirs, same as --rw.
+if [[ -n ${OVL_RW_DIR:-} ]]; then
+    IFS=: read -ra _env_dirs <<< "$OVL_RW_DIR"
+    for _dir in "${_env_dirs[@]}"; do
+        if [[ -n $_dir ]]; then
+            OVL_RW_DIRS+=("$_dir")
+        fi
+    done
+fi
+
+while [[ $# -gt 0 ]]; do
+    case "$1" in
+        --root) AS_ROOT=1; shift ;;
+        --rw) OVL_RW_DIRS+=("${2:?--rw needs a directory}"); shift 2 ;;
+        --rw=*) OVL_RW_DIRS+=("${1#*=}"); shift ;;
+        # OVL_STORE: overlay store dir, tmpfs/no/none for a throwaway view.
+        --store) OVL_STORE="${2:?--store needs a directory}"; shift 2 ;;
+        --store=*) OVL_STORE="${1#*=}"; shift ;;
+        *) break ;;
+    esac
+done
+
+# --root implies uid/gid 0 and a writable /usr/(bin|lib).
+if (( AS_ROOT )); then
+    OVL_RW_DIRS+=(/usr/bin \
+                  /usr/lib)
+fi
+
+PROG=${1:?usage: ci_cont [--root] [--rw DIR]... FILE [ARGS...]}
 shift
 
 FILE_BINDS=(); PROG_ARGS=()
@@ -20,5 +52,14 @@ A+=(--ro-bind "$PWD" "$PWD" --chdir "$PWD")
 bwrap_env_base A
 bwrap_hardened_malloc A default
 bwrap_sandbox A yes
+
+# Overlays last so they win over the earlier /usr, /etc and $HOME mounts.
+if (( ${#OVL_RW_DIRS[@]} )); then
+    bwrap_fuse_rw A "$OVL_STORE" "${OVL_RW_DIRS[@]}"
+fi
+
+if (( AS_ROOT )); then
+    A+=(--uid 0 --gid 0)
+fi
 
 bwrap_exec "${A[@]}" -- "${PROG_ARGS[0]}" "$@"
