@@ -63,7 +63,7 @@ disable = "systemctl --user disable {{.Name}}"
 
 [pacman]
 packages = [
-    # === SYSTEM & HYPRLAND ===
+    # SYSTEM & HYPRLAND
     "hyprland",
     "xdg-desktop-portal-hyprland",
     "xdg-desktop-portal-gtk",
@@ -87,6 +87,16 @@ packages = [
     "uwsm",
     "wl-clipboard",
     "coolercontrol",
+    "{{ if .laptop }}iwd{{ end}}",
+    # useful tools which i don't need right now
+    """
+    {{ if .never }}
+    iw
+    ethtool
+    cyme
+    tftp-hpa
+    {{ end }}
+    """,
     """
     {{ if .laptop }}
     brightnessctl
@@ -99,7 +109,7 @@ packages = [
     {{ end }}
     """,
 
-    # === AUDIO & VIDEO ===
+    # AUDIO & VIDEO
     "pipewire",
     "pipewire-pulse",
     "pipewire-alsa",
@@ -110,7 +120,7 @@ packages = [
     "obs-studio",
     "ffmpegthumbnailer",
 
-    # === INPUT & FONTS ===
+    # INPUT & FONTS
     "fcitx5-mozc",
     "fcitx5-configtool",
     "ttf-hack",
@@ -121,7 +131,7 @@ packages = [
     "ttf-font-awesome",
     "noto-fonts-emoji",
 
-    # === APPS ===
+    # APPS
     "kitty",
     "thunar",
     "opencloud-desktop",
@@ -132,7 +142,7 @@ packages = [
     "flatpak",
     "anki",
 
-    # === CLI & TOOLS ===
+    # CLI & TOOLS
     "neovim",
     "tree-sitter-cli",
     "zsh",
@@ -196,7 +206,7 @@ packages = [
     "calc",
     "moreutils",
 
-    # === DEV & VIRTUALIZATION ===
+    # DEV & VIRTUALIZATION
     "base-devel",
     "go",
     "podman",
@@ -212,7 +222,7 @@ packages = [
     "sops",
     "direnv",
 
-    # === NVIDIA ===
+    # NVIDIA
     """
     {{ if .nvidia }}
     nvidia-open
@@ -222,7 +232,7 @@ packages = [
     {{ end }}
     """,
 
-    # === THEMES ===
+    # THEMES
     "materia-gtk-theme",
     "papirus-icon-theme",
     "kvantum",
