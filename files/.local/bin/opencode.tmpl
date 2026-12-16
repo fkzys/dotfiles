@@ -5,6 +5,9 @@ _src /usr/lib/bwrap-common/bwrap-common.sh /usr/lib/bwrap-common/
 
 {{ $s := output "sops" "-d" (joinPath .sourceDir "secrets.enc.yaml") | fromYaml -}}
 PROJECTS_DIR="{{ index $s "harness" "projects_dir" | replace "$HOME" .homeDir -}}"
+
+require_dir "${HOME}/.config/opencode/skills/fkzys-spec"
+
 A=()
 bwrap_gui_setup A yes no
 bwrap_bind_dir A \
@@ -15,10 +18,13 @@ bwrap_bind_dir A \
     "${HOME}/.cache/harness" \
     "${HOME}/.config/opencode" \
     "${HOME}/.cache/projects" \
-    "$PROJECTS_DIR"
+    "${PROJECTS_DIR}"
 
 A+=(--ro-bind "${HOME}/.config/opencode/opencode.json" \
               "${HOME}/.config/opencode/opencode.json"
+
+    --ro-bind "${PROJECTS_DIR}/specs" \
+              "${HOME}/.config/opencode/skills/fkzys-spec" \
 
     --ro-bind "${PROJECTS_DIR}/dotfiles/common/AGENTS.md" \
               "${HOME}/AGENTS.md"
