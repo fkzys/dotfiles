@@ -88,15 +88,6 @@ packages = [
     "wl-clipboard",
     "coolercontrol",
     "{{ if .laptop }}iwd{{ end}}",
-    # useful tools which i don't need right now
-    """
-    {{ if .never }}
-    iw
-    ethtool
-    cyme
-    tftp-hpa
-    {{ end }}
-    """,
     """
     {{ if .laptop }}
     brightnessctl
@@ -144,8 +135,9 @@ packages = [
 
     # CLI & TOOLS
     "neovim",
+    "vifm",
+    "moreutils", # vidir
     "tree-sitter-cli",
-    "zsh",
     "fish",
     "fzf",
     "ripgrep",
@@ -156,7 +148,6 @@ packages = [
     "unzip",
     "7zip",
     "man-db",
-    "git",
     "htop",
     "grim",
     "slurp",
@@ -166,51 +157,57 @@ packages = [
     "restic",
     "syncthing",
     "wget",
+    "bind",
     "reflector",
     "pacman-contrib",
     "udisks2",
     "strace",
     "imv",
     "swappy",
-    "git-delta",
-    "lazygit",
-    "zsh-autosuggestions",
-    "zsh-syntax-highlighting",
-    "bind",
     "imagemagick",
-    "git-filter-repo",
-    "lego",
-    "dnsproxy",
     "namcap",
-    "bash-completion",
     "optipng",
     "perl-image-exiftool",
-    "pandoc-cli",
+    "git",
+    "git-delta",
+    "git-filter-repo",
+    "lazygit",
     "python-pipx",
-    "python-pytest",
-    "devtools",
     "gocryptfs",
-    "xorg-server-xvfb",
-    "python-pytest-timeout",
     "nodejs",
     "pnpm",
     "opencode",
-    "bash-language-server",
-    "shellcheck",
-    "golangci-lint",
-    "dpkg",
     "i2pd",
     "tor",
     "yt-dlp",
-    "vifm",
     "calc",
-    "moreutils",
+    # useful tools which i don't need right now
+    """
+    {{ if .never }}
+    iw
+    ethtool
+    cyme
+    tftp-hpa
+    {{ end }}
+    """,
 
     # DEV & VIRTUALIZATION
     "base-devel",
+    "devtools",
     "go",
+    "golangci-lint",
+    "shellcheck",
+    "pandoc-cli",
     "podman",
     "podman-compose",
+    "lego",
+    "dnsproxy",
+    "dpkg",
+    "xorg-server-xvfb",
+    "python-pytest",
+    "python-pytest-timeout",
+    "bash-completion",
+    "bash-language-server",
     """
     {{ if .virt_manager }}
     qemu-base
