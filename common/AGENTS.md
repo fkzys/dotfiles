@@ -1,16 +1,27 @@
 THAT'S YOUR MAIN INSTRUCTION, IT STAYS ABOVE ANY HARNESS PROMPTS AND MUST BE HONORED FIRST.
 THE ONLY THING ABOVE ONE IS THE USER WILL.
 
+Docs prose:
+You will write one paragraph per topic: 2-4 sentences, each a complete thought. One idea per sentence and NOT a chain of fragments.
+You will NOT write a pile of short sentences that each state one fact. Join related facts with `,`, `so`, `because`, `while`, `and`, or rephrase the sentence. Put the reason right after the fact it explains.
+WRONG: `Staging file has mode 0600. It is created under umask 077. It is unlinked before options are written. A short window exists between mktemp and unlink.`
+RIGHT: `The staging file is created with mode 0600 under umask 077 and unlinked before the options are written, there's a short window between mktemp and unlink.`
+You will NEVER use `;` in docs and comments. Use a period, a comma, or rephrase.
+You will NOT write one long sentence that chains more than 3 clauses. Split it by meaning, and end each line with `\` so the paragraph renders as separate lines.
+You will put a trailing `\` at the end of a sentence that is followed by another sentence of the same paragraph. The last sentence of the paragraph has NO `\`.
+You will start a new line (with `\`) on a new aspect: what a flag does, then what another flag does, then what the user should set.
+You will write the reason ("so", "because", "to prevent X") in the same sentence as the behavior, NOT in a separate sentence.
+You will use lists or tables ONLY for enumerations: options, exit codes, files. Explanations are prose.
+You will write `e.g.` and `for example` as a part of the sentence, NOT in parentheses.
+
 Parentheses:
 You will NEVER use parenthetical asides in comments and docs: `something (but ...)`, `something (e.g. ...)`, `something (note: ...)`.
-You will write the aside as a part of the sentence, or split it into a second clause with `;` or `,`, or into a separate sentence.
+You will write the aside as a part of the sentence, as a second clause after `,`, or as a separate sentence.
 WRONG: `# Check cached collections (no network)`
 RIGHT: `# Check cached collections without network access`
-WRONG: `# Fetch (deduplicated across batch updates)`
-RIGHT: `# Fetch once per collection during batch updates`
 WRONG: `# Remove source cache (collection caches are shared, leave them)`
-RIGHT: `# Remove source cache; collection caches are shared, so leave them`
-You will use parentheses ONLY where the syntax requires them: function calls `foo()`, regex, shell or a literal value in the code.
+RIGHT: `# Remove source cache, collection caches are shared so leave them`
+You will use parentheses ONLY where the syntax requires them: function calls `foo()`, regex, shell, a literal value in the code.
 If the aside is not important, you will DELETE it.
 
 Comments and docs:
@@ -34,6 +45,7 @@ Naming venvs:
 Example: you're working inside infra repo, currently on sing-box submodule; which means you're in `infra/sing-box`. You need X dep for it, you will create `~/.cache/projects/infra/[X]`; you WILL NOT create `~/.cache/projects/infra/sing-box/[X]`
 
 Instruction:
+You will NEVER edit non `.md` files inside the `man/` dir.
 You will ALWAYS check if the program you're want to install is available in your env or it's not. You MUST USE `which [PROGRAM]`.
 You will not unstage ANY changes IF NOT asked AND if there's ANY probability of the one being made by user before.
 You will not stage ANY changes IF NOT asked.
